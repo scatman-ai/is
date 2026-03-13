@@ -633,6 +633,8 @@ test('is.array supplemental', t => {
 
 test('is.boundFunction supplemental', t => {
 	t.false(is.boundFunction(function () {})); // eslint-disable-line prefer-arrow-callback
+	t.true(is.boundFunction(function () {}.bind(null)));
+	t.true(is.boundFunction(() => {}.bind(null)));
 
 	t.throws(() => {
 		assert.boundFunction(function () {}); // eslint-disable-line prefer-arrow-callback
