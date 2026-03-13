@@ -42,6 +42,10 @@ function isTypedArrayName(name: unknown): name is TypedArrayTypeName {
 	return typedArrayTypeNames.includes(name as TypedArrayTypeName);
 }
 
+export function fn(value: unknown): value is Function {
+	return typeof value === 'function' && !isBoundFunction(value);
+}
+
 const objectTypeNames = [
 	'Function',
 	'Generator',
