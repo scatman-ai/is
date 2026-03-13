@@ -468,7 +468,7 @@ export function isBoolean(value: unknown): value is boolean {
 
 // eslint-disable-next-line @typescript-eslint/ban-types
 export function isBoundFunction(value: unknown): value is Function {
-	return isFunction(value) && !Object.hasOwn(value, 'prototype');
+	return isFunction(value) && !Object.hasOwn(value, 'prototype') && value.name.includes('bound ');
 }
 
 /**
